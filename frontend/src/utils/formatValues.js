@@ -6,3 +6,7 @@ const moneyFormatter = new Intl.NumberFormat("en-CA",{
 export const formatMoney = (amount) =>{
     return moneyFormatter.format(amount);
 }
+
+export const formatPoints = (amount) =>{
+    return amount.toLocaleString("en-CA");
+}

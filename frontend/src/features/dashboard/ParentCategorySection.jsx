@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { formatMoney } from "../../utils/formatValues";
+import ProgramRow from "../../components/ProgramRow";
 
-function ParentCategorySection({name, total}){
+function ParentCategorySection({name, total, programs}){
     const [open, setOpen] = useState(false);
 
     return (
@@ -12,7 +13,11 @@ function ParentCategorySection({name, total}){
                 <span>{">"}</span>
             </button>
 
-            {open && <p>Placeholder</p>}
+            {open && 
+            programs.map((program) =>{
+                return <ProgramRow key={program["id"]} program={program}/>
+                })
+            }
         </div>
     );
 }

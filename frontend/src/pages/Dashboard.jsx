@@ -63,12 +63,10 @@ function Dashboard(){
             {addProgramModal && <AddProgramModal clickMethod={() => setAddProgramModal(false)}/>}
 
             {dashData["parentCategories"].map((element)=>{
-                return <ParentCategorySection key={element["name"]} name={element["name"]} total={element["total"]}/>
+                return <ParentCategorySection key={element["name"]} name={element["name"]} total={element["total"]} programs={element["programs"]}/>
                 })
             }
 
-            <Icon1 />
-            <Icon2 />
         </>);
 }
 
