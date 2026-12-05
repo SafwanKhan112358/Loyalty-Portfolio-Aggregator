@@ -53,10 +53,15 @@ function Dashboard(){
     if (!dashData){
         return null;
     }
+
+    const noPrograms = dashData["parentCategories"].length === 0;
     return(
         <>
             <Nav />
             <DashHeader name={dashData["user"][0]["name"]} total={dashData["total"]} />
+
+            {noPrograms && <h2>No programs yet. Add one to get started!</h2>}
+
             <ParentCategoryCards parentCategories={dashData["parentCategories"]} />
 
             <AddProgramButton clickMethod={() => setAddProgramModal(true)}/>
